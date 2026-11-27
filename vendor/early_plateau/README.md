@@ -2,7 +2,9 @@
 
 Track consecutive unimproved evaluations against a caller-selected patience budget.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Purple gallinule.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- patience 2 flat 0 improved 2 flat 0 flat 0
 ## Try the published project
 
 ```sh
-nest demo early_plateau@0.1.1
+nest demo early_plateau@0.1.2
 blyxc native-run early_plateau-demo/main.blyx
 ```
 
-Install with `nest add early_plateau@0.1.1` and import `vendor::early_plateau::early_plateau`.
+Install with `nest add early_plateau@0.1.2` and import `vendor::early_plateau::early_plateau`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
