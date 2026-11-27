@@ -1,0 +1,27 @@
+{
+  "early_plateau_start": {
+    "prefix": "early_plateau_start",
+    "body": "early_plateau_start()",
+    "description": "Early Plateau \u00b7 Track consecutive unimproved evaluations against a caller-selected patience budget."
+  },
+  "early_plateau_step": {
+    "prefix": "early_plateau_step",
+    "body": "early_plateau_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Early Plateau \u00b7 Track consecutive unimproved evaluations against a caller-selected patience budget."
+  },
+  "early_plateau_command": {
+    "prefix": "early_plateau_command",
+    "body": "early_plateau_command(${1:snapshot})",
+    "description": "Early Plateau \u00b7 Track consecutive unimproved evaluations against a caller-selected patience budget."
+  },
+  "early_plateau_replay": {
+    "prefix": "early_plateau_replay",
+    "body": "early_plateau_replay(${1:events}, ${2:values})",
+    "description": "Early Plateau \u00b7 Track consecutive unimproved evaluations against a caller-selected patience budget."
+  },
+  "Import early_plateau": {
+    "prefix": "use_early_plateau",
+    "body": "use vendor::early_plateau::early_plateau;",
+    "description": "Import the installed Early Plateau module"
+  }
+}

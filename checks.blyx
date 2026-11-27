@@ -1,0 +1,36 @@
+use std::cli;
+use vendor::early_plateau::early_plateau;
+
+fn main() {
+    let mut state = early_plateau_start();
+    state = early_plateau_step(state, "patience", 2.0);
+    println!(early_plateau_command(state));
+    state = early_plateau_step(state, "flat", 0.0);
+    println!(early_plateau_command(state));
+    state = early_plateau_step(state, "improved", 2.0);
+    println!(early_plateau_command(state));
+    state = early_plateau_step(state, "flat", 0.0);
+    println!(early_plateau_command(state));
+    state = early_plateau_step(state, "flat", 0.0);
+    println!(early_plateau_command(state));
+    println!(len(early_plateau_step([], "bad", 0.0)));
+    println!(early_plateau_command(early_plateau_step(early_plateau_start(), "unrecognized", 0.0)));
+    println!(len(early_plateau_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "patience");
+    events = args_push(events, "flat");
+    events = args_push(events, "improved");
+    events = args_push(events, "flat");
+    events = args_push(events, "flat");
+    println!(early_plateau_command(early_plateau_replay(events, [2, 0, 2, 0, 0])));
+    let branch_0 = early_plateau_step([0, 0, 0], "patience", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && early_plateau_command(branch_0) == "start_monitor");
+    let branch_1 = early_plateau_step([1, 2, 0], "flat", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && early_plateau_command(branch_1) == "consume_patience");
+    let branch_2 = early_plateau_step([1, 1, 0], "flat", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && early_plateau_command(branch_2) == "stop_training");
+    let branch_3 = early_plateau_step([1, 0, 0], "improved", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && early_plateau_command(branch_3) == "reset_patience");
+    let branch_4 = early_plateau_step([1, 0, 0], "limit", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && early_plateau_command(branch_4) == "save_final");
+}
