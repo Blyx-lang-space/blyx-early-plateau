@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use early_plateau;
+
+pub fn early_plateau_verify_install() -> i64 {
+    let mut state = early_plateau_start();
+    state = early_plateau_step(state, "patience", 2.0);
+    if (early_plateau_command(state)) != "start_monitor" { return 1; }
+    state = early_plateau_step(state, "flat", 0.0);
+    if (early_plateau_command(state)) != "consume_patience" { return 2; }
+    state = early_plateau_step(state, "improved", 2.0);
+    if (early_plateau_command(state)) != "reset_patience" { return 3; }
+    state = early_plateau_step(state, "flat", 0.0);
+    if (early_plateau_command(state)) != "consume_patience" { return 4; }
+    state = early_plateau_step(state, "flat", 0.0);
+    if (early_plateau_command(state)) != "stop_training" { return 5; }
+    if (len(early_plateau_step([], "bad", 0.0))) != 0 { return 6; }
+    if (early_plateau_command(early_plateau_step(early_plateau_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(early_plateau_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "patience");
+    events = args_push(events, "flat");
+    events = args_push(events, "improved");
+    events = args_push(events, "flat");
+    events = args_push(events, "flat");
+    if (early_plateau_command(early_plateau_replay(events, [2, 0, 2, 0, 0]))) != "stop_training" { return 9; }
+    let branch_0 = early_plateau_step([0, 0, 0], "patience", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && early_plateau_command(branch_0) == "start_monitor") != true { return 10; }
+    let branch_1 = early_plateau_step([1, 2, 0], "flat", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && early_plateau_command(branch_1) == "consume_patience") != true { return 11; }
+    let branch_2 = early_plateau_step([1, 1, 0], "flat", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && early_plateau_command(branch_2) == "stop_training") != true { return 12; }
+    let branch_3 = early_plateau_step([1, 0, 0], "improved", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && early_plateau_command(branch_3) == "reset_patience") != true { return 13; }
+    let branch_4 = early_plateau_step([1, 0, 0], "limit", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && early_plateau_command(branch_4) == "save_final") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn early_plateau_check_name(code: i64) -> str {
+    if code == 1 { return "patience 2.0: start_monitor"; }
+    if code == 2 { return "flat 0.0: consume_patience"; }
+    if code == 3 { return "improved 2.0: reset_patience"; }
+    if code == 4 { return "flat 0.0: consume_patience"; }
+    if code == 5 { return "flat 0.0: stop_training"; }
+    if code == 6 { return "len(early_plateau_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "early_plateau_command(early_plateau_step(early_plateau_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(early_plateau_replay(args_new(), [1]))"; }
+    if code == 9 { return "early_plateau_command(early_plateau_replay(events, [2, 0, 2, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && early_plateau_command(branch_0) == \"start_monitor\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && early_plateau_command(branch_1) == \"consume_patience\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && early_plateau_command(branch_2) == \"stop_training\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && early_plateau_command(branch_3) == \"reset_patience\""; }
+    if code == 14 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && early_plateau_command(branch_4) == \"save_final\""; }
+    ""
+}
