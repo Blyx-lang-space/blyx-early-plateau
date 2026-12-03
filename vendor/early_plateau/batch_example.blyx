@@ -1,0 +1,13 @@
+use std::cli;
+use early_plateau;
+use batch;
+
+fn main() {
+    let first = early_plateau_replay_chunk(early_plateau_start(), args_push(args_push(args_new(), "patience"), "unrecognized"), [2.0, 0]);
+    let checkpoint = early_plateau_resume(first);
+    let tail = early_plateau_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "flat"), "improved"), "flat"), "flat"), [0.0, 2.0, 0.0, 0.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(early_plateau_command(checkpoint));
+    println!(early_plateau_command(early_plateau_resume(tail)));
+}
