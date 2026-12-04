@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use early_plateau;
+
+fn main() {
+    let initial = early_plateau_cursor();
+    let first = early_plateau_replay_window(initial, 0, args_push(args_new(), "patience"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "patience"), "flat"), "improved"), "flat"), "flat");
+    let values = [2.0, 0.0, 2.0, 0.0, 0.0];
+    let finished = early_plateau_replay_window(first, 0, remaining, values);
+    let repeated = early_plateau_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(early_plateau_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
